@@ -17,7 +17,7 @@
     "cap:sync": "npm run build && npx cap sync android",
     "cap:open": "npx cap open android",
     "cap:add:android": "npx cap add android",
-    "check:apprenticeship": "node scripts/check-apprenticeship.mjs"
+    "check:apprenticeship": "node scripts/check-apprenticeship.mjs && node scripts/check-apprenticeship-ui.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.0",
@@ -51,6 +51,7 @@
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
     "eslint-plugin-react-refresh": "^0.4.11",
     "globals": "^15.9.0",
+    "react-test-renderer": "18.3.1",
     "typescript-eslint": "^8.3.0"
   }
 }

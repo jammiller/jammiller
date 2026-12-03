@@ -56,10 +56,13 @@ export function ApprenticeshipRecords({ programs, enrollments, onRefresh }: { pr
         if (result.data.length < 500) break;
       }
       const ledger: unknown[] = []; const evidence: unknown[] = [];
-      for (const member of exportMembers) {
-        for (const table of ['pulseos_ojt_hour_entries', 'pulseos_compliance_evidence']) {
+      // Bound URL/filter size while querying many apprentices per request.
+      const enrollmentIds = exportMembers.map(member => member.id);
+      for (const table of ['pulseos_ojt_hour_entries', 'pulseos_compliance_evidence']) {
+        for (let start = 0; start < enrollmentIds.length; start += 100) {
+          const batch = enrollmentIds.slice(start, start + 100);
           for (let from = 0; ; from += 500) {
-            const result = await supabase.from(table).select('*').eq('enrollment_id', member.id).order('id').range(from, from + 499);
+            const result = await supabase.from(table).select('*').in('enrollment_id', batch).order('id').range(from, from + 499);
             if (result.error) throw new Error(`Export failed: ${result.error.message}`);
             (table === 'pulseos_ojt_hour_entries' ? ledger : evidence).push(...result.data);
             if (result.data.length < 500) break;
@@ -150,8 +153,8 @@ function RecordForm({ programId, enrollmentId, records, saving, onSave }: { prog
       </form>
       {error && <p role="alert" className="text-sm text-rose-700">{error}</p>}
       <h3 className="text-sm font-bold">Current records ({latest.length}) · history ({scoped.length})</h3>
-      {latest.map(r => <div key={r.id} className="rounded-lg bg-slate-50 p-3 text-sm"><p>{r.recorded_at.slice(0, 10)} · {r.status} · {Object.entries(r.fields).map(([label, value]) => `${label}: ${value}`).join(' · ')}</p><button type="button" className="font-bold underline" onClick={() => { setRevision(r); setFields(r.fields); setNotes(r.notes); setDocumentKey(r.document_key); setStatus('recorded'); }}>Revise / record notice delivery</button>{r.document_key && <button type="button" className="ml-4 underline" onClick={() => void open(r.document_key!)}>Open document</button>}</div>)}
-      {revision && <button type="button" className="text-sm underline" onClick={() => reset(key)}>Cancel revision / add separate event</button>}
+      {latest.map(r => <div key={r.id} className="rounded-lg bg-slate-50 p-3 text-sm"><p>{r.recorded_at.slice(0, 10)} · {r.status} · {Object.entries(r.fields).map(([label, value]) => `${label}: ${value}`).join(' · ')}</p><button type="button" className="font-bold underline" disabled={saving || uploading} onClick={() => { setRevision(r); setFields(r.fields); setNotes(r.notes); setDocumentKey(r.document_key); setStatus('recorded'); }}>Revise / record notice delivery</button>{r.document_key && <button type="button" className="ml-4 underline" onClick={() => void open(r.document_key!)}>Open document</button>}</div>)}
+      {revision && <button type="button" className="text-sm underline" disabled={saving || uploading} onClick={() => reset(key)}>Cancel revision / add separate event</button>}
       <details><summary className="cursor-pointer text-sm">Read revision history</summary><pre className="max-h-80 overflow-auto whitespace-pre-wrap text-xs">{JSON.stringify(scoped, null, 2)}</pre></details>
     </>}
   </section>;
