@@ -1,3 +1,4 @@
+import { PublicEnrollmentForm } from './PublicEnrollmentForm';
 import { ArrowRight, Award, CheckCircle2, Clock3, HardHat } from 'lucide-react';
 
 const programUrl = 'https://pulseosplatform.com/construction-workforce-readiness';
@@ -97,7 +98,8 @@ export function ConstructionReadiness({ isHome = false }: { isHome?: boolean }) 
             <h2 id="enroll-heading" className="text-3xl font-bold">How to enroll</h2>
             <p className="mt-4 text-lg text-slate-600">Open year-round. No previous construction experience required.</p>
             <p className="mt-4 text-base leading-7">For enrollment information, email <a href="mailto:james@datapulsesocial.com?subject=Construction%20Workforce%20Readiness%20enrollment" className="font-semibold underline underline-offset-4">james@datapulsesocial.com</a> or call <a href="tel:+18508309910" className="font-semibold underline underline-offset-4">850-830-9910</a>.</p>
-            <ol className="mt-7 space-y-5">{enrollmentSteps.map((step, index) => <li key={step} className="flex items-center gap-4"><span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy-950 text-sm font-bold text-gold-300">{index + 1}</span><span className="text-base leading-7">{step}</span></li>)}</ol>
+            <ol className="mt-7 space-y-5">{enrollmentSteps.map((step, index) => <li key={step} className="flex items-center gap-4"><span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy-950 text-sm font-bold text-gold-300">{index + 1}</span><span className="flex flex-wrap items-center gap-x-4 gap-y-2 text-base leading-7">{step}{index === 0 && <a href="#enrollment-form" className="font-bold underline underline-offset-4">Open enrollment form</a>}</span></li>)}</ol>
+            <PublicEnrollmentForm />
           </section>
         </div>
       </main>
