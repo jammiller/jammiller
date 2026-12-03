@@ -35,6 +35,20 @@ CREATE POLICY apprenticeship_records_insert ON public.pulseos_apprenticeship_rec
 GRANT SELECT ON public.pulseos_apprenticeship_requirements TO authenticated;
 GRANT SELECT, INSERT ON public.pulseos_apprenticeship_records TO authenticated;
 
+-- Preserve source documents referenced by any retained revision, not only current records.
+CREATE POLICY apprenticeship_evidence_retained_update ON storage.objects AS RESTRICTIVE
+  FOR UPDATE TO authenticated USING (
+    bucket_id <> 'pulseos-ojt-evidence' OR NOT EXISTS (
+      SELECT 1 FROM public.pulseos_apprenticeship_records WHERE document_key = storage.objects.name
+    )
+  );
+CREATE POLICY apprenticeship_evidence_retained_delete ON storage.objects AS RESTRICTIVE
+  FOR DELETE TO authenticated USING (
+    bucket_id <> 'pulseos-ojt-evidence' OR NOT EXISTS (
+      SELECT 1 FROM public.pulseos_apprenticeship_records WHERE document_key = storage.objects.name
+    )
+  );
+
 CREATE FUNCTION public.pulseos_validate_apprenticeship_record() RETURNS trigger
 LANGUAGE plpgsql SET search_path = public AS $$
 DECLARE d jsonb; label text; old_record public.pulseos_apprenticeship_records; approach text;
