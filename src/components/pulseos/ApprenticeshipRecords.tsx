@@ -45,10 +45,18 @@ export function ApprenticeshipRecords({ programs, enrollments, onRefresh }: { pr
   const notices = latest.filter(r => catalog.find(q => q.key === r.requirement_key)?.notice);
   const gaps = enrollment && program ? missingReadiness(records, program.id, enrollment.id) : [];
   const exportRecords = async () => {
+    if (!program) return;
     setSaving(true); setError('');
     try {
+      const exportMembers: OJTEnrollment[] = [];
+      for (let from = 0; ; from += 500) {
+        const result = await supabase.from('pulseos_ojt_enrollments').select('*').eq('program_id', program.id).order('id').range(from, from + 499);
+        if (result.error) throw new Error(`Export failed: ${result.error.message}`);
+        exportMembers.push(...result.data as OJTEnrollment[]);
+        if (result.data.length < 500) break;
+      }
       const ledger: unknown[] = []; const evidence: unknown[] = [];
-      for (const member of members) {
+      for (const member of exportMembers) {
         for (const table of ['pulseos_ojt_hour_entries', 'pulseos_compliance_evidence']) {
           for (let from = 0; ; from += 500) {
             const result = await supabase.from(table).select('*').eq('enrollment_id', member.id).order('id').range(from, from + 499);
@@ -58,7 +66,7 @@ export function ApprenticeshipRecords({ programs, enrollments, onRefresh }: { pr
           }
         }
       }
-      const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), program, enrollments: members, requirements: catalog, records, ojl_ledger: ledger, existing_compliance_evidence: evidence }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), program, enrollments: exportMembers, requirements: catalog, records, ojl_ledger: ledger, existing_compliance_evidence: evidence }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'apprenticeship-register-private.json'; link.click(); URL.revokeObjectURL(url);
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setSaving(false); }
