@@ -19,8 +19,8 @@ export function PublicEnrollmentForm() {
     // US numbers may omit +1; other countries must include their country code.
     const normalizedPhone = phone.trim().startsWith('+') ? `+${digits}`
       : digits.length === 10 ? `+1${digits}` : digits.length === 11 && digits.startsWith('1') ? `+${digits}` : '';
-    if (fullName.trim().length < 2 || !/^\+[1-9]\d{6,14}$/.test(normalizedPhone)) {
-      setError('Enter your full name and a valid phone number. Outside the US, include + and your country code.');
+    if (/[^+\d\s().-]/.test(phone) || fullName.trim().length < 2 || !/^\+[1-9]\d{6,14}$/.test(normalizedPhone)) {
+      setError('Enter your full name and a valid phone number without an extension. Outside the US, include + and your country code.');
       return;
     }
     inFlight.current = true;
