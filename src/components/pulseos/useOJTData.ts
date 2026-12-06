@@ -12,13 +12,15 @@ export function useOJTData(enabled: boolean) {
   const [loading, setLoading] = useState(enabled);
   const [error, setError] = useState<string | null>(null);
 
-  const refetch = useCallback(async () => {
+  const refetch = useCallback(async (options?: { background?: boolean }) => {
     const request = ++latestRequest.current;
     if (!enabled) {
       setPrograms([]); setEnrollments([]); setHours([]); setRequirements([]); setEvidence([]); setLoading(false);
       return;
     }
-    setLoading(true); setError(null);
+    // Background saves must not unmount workspaces and discard their selection.
+    if (!options?.background) setLoading(true);
+    setError(null);
     const [programResult, enrollmentResult, hourResult, requirementResult, evidenceResult] = await Promise.all([
       supabase.from('pulseos_ojt_programs').select('*').order('created_at', { ascending: false }),
       supabase.from('pulseos_ojt_enrollments').select('*').order('created_at', { ascending: false }),

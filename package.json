@@ -10,13 +10,14 @@
     "dev": "vite",
     "prebuild": "node scripts/check-branding.mjs",
     "build": "vite build",
-    "build:pulseos": "vite build --config vite.pulseos.config.ts && node scripts/check-pulseos-build.mjs",
+    "build:pulseos": "vite build --config vite.pulseos.config.ts && node scripts/check-pulseos-build.mjs && node scripts/check-pulseos-pricing.mjs && node scripts/check-ojt-payments.mjs && node scripts/check-ojt-learning-ui.mjs && node scripts/check-ojt-public-copy.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "cap:sync": "npm run build && npx cap sync android",
     "cap:open": "npx cap open android",
-    "cap:add:android": "npx cap add android"
+    "cap:add:android": "npx cap add android",
+    "check:apprenticeship": "node scripts/check-apprenticeship.mjs && node scripts/check-apprenticeship-ui.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.0",
@@ -42,6 +43,7 @@
     "vite": "^5.4.21"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@eslint/js": "^9.9.1",
     "@types/react": "^18.3.5",
     "@types/react-dom": "^18.3.0",
@@ -49,6 +51,7 @@
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
     "eslint-plugin-react-refresh": "^0.4.11",
     "globals": "^15.9.0",
+    "react-test-renderer": "18.3.1",
     "typescript-eslint": "^8.3.0"
   }
 }
