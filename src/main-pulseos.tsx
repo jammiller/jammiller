@@ -7,6 +7,7 @@ import { LearningIntelligence } from './components/pulseos/LearningIntelligence'
 import { ForemanPortal } from './components/pulseos/ForemanPortal';
 import { ConstructionReadiness, ProgramHeader, ProgramFooter } from './components/pulseos/ConstructionReadiness';
 import { OJTPublicPage } from './components/pulseos/OJTPublicPage';
+import { OJTLearning } from './components/pulseos/OJTLearning';
 import './index.css';
 
 const isPasswordRecovery = new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery'
@@ -28,7 +29,7 @@ createRoot(document.getElementById('root')!).render(
       <ConstructionReadiness isHome={pathname === '/'} />
     ) : (
       <PulseOSAuthProvider>
-        {pathname === '/ojt-compliance' ? <OJTPublicPage /> : isPublicWorkforceRoute ? (
+        {pathname === '/ojt-learning' ? <OJTLearning /> : pathname === '/ojt-compliance' ? <OJTPublicPage /> : isPublicWorkforceRoute ? (
           <div className="min-h-screen bg-softgray">
             <ProgramHeader sectionBase="/construction-workforce-readiness" />
             <main className="mx-auto max-w-6xl px-5 py-10"><WorkforceMode initialView={workforceView} /></main>
