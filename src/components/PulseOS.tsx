@@ -2,8 +2,8 @@ import { useState } from 'react';
 import {
   BookOpen, ClipboardList, BarChart3, Plus,
   ChevronRight, FileText, Target, CheckCircle2, Clock,
-  TrendingUp, Award, ListChecks, Zap, Calendar, Phone, Check,
-  Sparkles, ArrowRight, GraduationCap,
+  TrendingUp, Award, ListChecks, Zap, Calendar, Phone,
+  Sparkles, ArrowRight,
   LayoutGrid, FolderTree, HardHat, LockKeyhole,
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
@@ -16,6 +16,7 @@ import { UnitBuilder } from './pulseos/UnitBuilder';
 import { AssessmentEngine } from './pulseos/AssessmentEngine';
 import { AnalyticsDashboard } from './pulseos/AnalyticsDashboard';
 import { WorkforceMode } from './pulseos/WorkforceMode';
+import { TrainingPricing } from './pulseos/TrainingPricing';
 
 type View = 'dashboard' | 'builder' | 'assessments' | 'analytics' | 'workforce';
 
@@ -419,65 +420,7 @@ function Dashboard({
         )}
       </div>
 
-      {/* Pricing */}
-      <div>
-        <div className="mb-5 flex items-center gap-2">
-          <GraduationCap className="h-5 w-5 text-navy-700" />
-          <div>
-            <h2 className="text-xl font-bold text-navy-900">Simple pricing for workforce readiness</h2>
-            <p className="mt-1 text-sm text-slate-500">Start with one crew, then scale the operating model across your organization.</p>
-          </div>
-        </div>
-        <div className="grid gap-5 md:grid-cols-3">
-          <PricingCard
-            name="Pilot"
-            price="$149"
-            tagline="For one crew or program proving evidence-based readiness"
-            features={[
-              'Up to 15 active workers',
-              'Construction competency library',
-              'Role builder and competency passports',
-              'Field-validation evidence tracking',
-              'OJT & compliance workspace',
-            ]}
-            ctaLabel="Book a pilot"
-            ctaHref="https://pulseosplatform.com/construction-workforce-readiness"
-            highlighted={false}
-          />
-          <PricingCard
-            name="Operations"
-            price="$399"
-            tagline="For teams standardizing workforce readiness across projects"
-            features={[
-              'Up to 75 active workers',
-              'Everything in Pilot',
-              'Multi-role readiness tracking',
-              'Workforce gap visibility',
-              'Program setup support',
-              'Priority support',
-            ]}
-            ctaLabel="Start Your Training"
-            ctaHref="https://pulseosplatform.com/construction-workforce-readiness"
-            highlighted={true}
-          />
-          <PricingCard
-            name="Enterprise"
-            price="Custom"
-            tagline="For multi-site employers, workforce partners, and public programs"
-            features={[
-              'Everything in Operations',
-              'Multi-site reporting',
-              'Custom competency frameworks',
-              'Implementation and data migration',
-              'Dedicated success partner',
-              'Security and procurement support',
-            ]}
-            ctaLabel="Talk to us"
-            ctaHref="https://pulseosplatform.com/construction-workforce-readiness"
-            highlighted={false}
-          />
-        </div>
-      </div>
+      <TrainingPricing />
     </div>
   );
 }
@@ -513,60 +456,5 @@ function ActionCard({
         </span>
       </div>
     </button>
-  );
-}
-
-function PricingCard({
-  name, price, tagline, features, ctaLabel, ctaHref, highlighted,
-}: {
-  name: string;
-  price: string;
-  tagline: string;
-  features: string[];
-  ctaLabel: string;
-  ctaHref: string;
-  highlighted: boolean;
-}) {
-  return (
-    <div className={`relative overflow-hidden rounded-2xl border bg-white p-7 transition-all ${highlighted ? 'border-gold-400 shadow-xl ring-2 ring-gold-200' : 'border-slate-200 hover:shadow-lg'}`}>
-      {highlighted && (
-        <>
-          <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-gold-50 blur-2xl" />
-          <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gold-500 px-4 py-1 text-xs font-bold text-navy-950 shadow-lg">
-            Most popular
-          </span>
-        </>
-      )}
-      <div className="relative">
-        <h3 className="text-lg font-bold text-navy-900">{name}</h3>
-        <p className="mt-1 text-xs text-slate-500">{tagline}</p>
-        <div className="mt-5 flex items-baseline gap-1">
-          <span className="text-4xl font-bold text-navy-900">{price}</span>
-          {price !== 'Custom' && <span className="text-sm text-slate-500">/month</span>}
-        </div>
-        <ul className="mt-6 space-y-3">
-          {features.map((feature, i) => (
-            <li key={i} className="flex items-start gap-2.5 text-sm text-slate-700">
-              <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${highlighted ? 'bg-gold-100' : 'bg-green-50'}`}>
-                <Check className={`h-3 w-3 ${highlighted ? 'text-gold-700' : 'text-green-600'}`} />
-              </span>
-              {feature}
-            </li>
-          ))}
-        </ul>
-        <a
-          href={ctaHref}
-          target={ctaHref.startsWith('http') ? '_blank' : undefined}
-          rel={ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-          className={`mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all ${
-            highlighted
-              ? 'bg-gold-500 text-navy-950 hover:bg-gold-400 hover:shadow-lg hover:shadow-gold-500/30'
-              : 'bg-navy-900 text-white hover:bg-navy-800 hover:shadow-lg'
-          }`}
-        >
-          {ctaLabel}
-        </a>
-      </div>
-    </div>
   );
 }

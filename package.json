@@ -10,7 +10,7 @@
     "dev": "vite",
     "prebuild": "node scripts/check-branding.mjs",
     "build": "vite build",
-    "build:pulseos": "vite build --config vite.pulseos.config.ts && node scripts/check-pulseos-build.mjs",
+    "build:pulseos": "vite build --config vite.pulseos.config.ts && node scripts/check-pulseos-build.mjs && node scripts/check-pulseos-pricing.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",

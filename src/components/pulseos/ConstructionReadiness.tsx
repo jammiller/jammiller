@@ -1,3 +1,4 @@
+import { TrainingPricing } from './TrainingPricing';
 import { PublicEnrollmentForm } from './PublicEnrollmentForm';
 import { ArrowRight, Award, CheckCircle2, Clock3, HardHat } from 'lucide-react';
 
@@ -48,7 +49,7 @@ export function ConstructionReadiness({ isHome = false }: { isHome?: boolean }) 
               <p className="mt-5 flex items-start gap-3 text-sm leading-6 text-slate-200"><Award aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-gold-300" />Earn the PulseOS Construction Workforce Readiness Certificate + digital badge.</p>
               <div className="mt-7 flex flex-wrap items-center gap-5">
                 <a href={isHome ? `${programUrl}#enroll` : '#enroll'} className={primaryButton}>{isHome ? 'Enroll Now' : 'Start Your Training'}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
-                <span className="text-sm text-slate-200">Starting at $299 · Open year-round</span>
+                <span className="text-sm text-slate-200">Students $299 · OJT $399 · One-time fees</span>
               </div>
             </div>
             <aside aria-labelledby="at-a-glance" className="rounded-3xl border border-white/20 bg-white/5 p-6 sm:p-8">
@@ -57,7 +58,7 @@ export function ConstructionReadiness({ isHome = false }: { isHome?: boolean }) 
                 {[
                   ['Duration', '12 weeks, self-paced — about 3–5 hours per week. Motivated learners can finish faster.'],
                   ['Certificate', 'PulseOS Construction Workforce Readiness Certificate + digital badge'],
-                  ['Cost', 'Starting at $299'],
+                  ['Cost', 'Students $299 · OJT $399 · One-time fees'],
                   ['Who can join', 'High school students 16+, adult learners, entry-level workers, apprentices, career changers, veterans, job seekers. No previous construction experience required.'],
                   ['Enrollment', 'Open year-round'],
                 ].map(([label, detail]) => <div key={label}><dt className="font-bold text-gold-300">{label}</dt><dd className="mt-1 text-slate-200">{detail}</dd></div>)}
@@ -85,14 +86,7 @@ export function ConstructionReadiness({ isHome = false }: { isHome?: boolean }) 
             <p className="mt-5 text-lg leading-8 text-slate-600">PulseOS is a competency-first workforce readiness program for construction. Readiness is proven by evidence, not course completion. Learners master 35 OSHA-aligned competencies — safety, technical, quality, productivity, leadership, and professional behaviors — and prove them through knowledge assessments, practical demonstrations, and supervisor observation.</p>
           </section>
 
-          <section id="cost" aria-labelledby="cost-heading" className="rounded-3xl border border-gold-200 bg-gold-50 p-6 sm:p-8">
-            <h2 id="cost-heading" className="text-3xl font-bold">Cost</h2>
-            <p className="mt-4 text-lg leading-7">Starting at $299. Workforce, school, and employer discounts available.</p>
-            <dl className="mt-6 grid gap-4 sm:grid-cols-2">{[
-              ['Student enrollment', '$299'], ['Individual enrollment', '$399'],
-              ['Employer-sponsored cohorts', 'Custom pricing'], ['School and workforce board partnerships', 'Custom pricing'],
-            ].map(([label, price]) => <div key={label} className="rounded-2xl bg-white p-5"><dt className="text-sm font-semibold text-slate-600">{label}</dt><dd className="mt-2 text-2xl font-bold">{price}</dd></div>)}</dl>
-          </section>
+          <TrainingPricing />
 
           <section id="enroll" aria-labelledby="enroll-heading">
             <h2 id="enroll-heading" className="text-3xl font-bold">How to enroll</h2>

@@ -1,13 +1,13 @@
 # PulseOS Platform
 
-> PulseOS Platform runs the Construction Workforce Readiness Program — a 12-week, self-paced online training and apprenticeship-readiness program for construction. Learners master 35 OSHA-aligned competencies and earn the PulseOS Construction Workforce Readiness Certificate and a digital badge. Starting at $299. Open enrollment, no previous construction experience required.
+> PulseOS Platform runs the Construction Workforce Readiness Program — a 12-week, self-paced online training and apprenticeship-readiness program for construction. Learners master 35 OSHA-aligned competencies and earn the PulseOS Construction Workforce Readiness Certificate and a digital badge. Students $299 one-time; OJT training $399 one-time. Open enrollment, no previous construction experience required.
 
 ## Construction Workforce Readiness Program
 
 - [Construction Workforce Readiness Program](https://pulseosplatform.com/construction-workforce-readiness): 12-week, self-paced online program. About 3–5 hours per week; motivated learners can finish faster.
 - What students receive: PulseOS Construction Workforce Readiness Certificate, digital credential/badge, OSHA 10 preparation materials, employability and workplace skills training, construction safety training, competency transcript, job readiness portfolio.
 - What students learn: Construction Safety, OSHA Fundamentals, Workplace Readiness, Skilled Trades Foundations, Communication & Teamwork, Career Preparation.
-- Cost: Starting at $299. Student enrollment $299, individual enrollment $399. Employer-sponsored cohorts and school/workforce board partnerships: custom pricing. Workforce, school, and employer discounts available.
+- Cost: Student enrollment: $299 one-time fee. OJT training: $399 one-time fee. No recurring subscription fees.
 - Who can join: High school students (16+), adult learners, entry-level construction workers, apprentices, career changers, veterans, job seekers. No previous construction experience required.
 - How to enroll: Complete the online enrollment form, select the Construction Workforce Readiness pathway, receive access to PulseOS, complete learning activities and assessments, earn the certificate and digital credential.
 - Enrollment: Open year-round.
@@ -15,7 +15,7 @@
 ## Pages
 
 - [PulseOS Platform home](https://pulseosplatform.com/): Construction Workforce Readiness Program — 12-week self-paced training for construction careers. Readiness proven by evidence, not course completion.
-- [Construction Workforce Readiness Program](https://pulseosplatform.com/construction-workforce-readiness): 12-week self-paced program. Certificate and digital badge. Starting at $299.
+- [Construction Workforce Readiness Program](https://pulseosplatform.com/construction-workforce-readiness): 12-week self-paced program. Certificate and digital badge. Students $299 one-time; OJT training $399 one-time.
 - [Course Builder — Workforce Competency](https://pulseosplatform.com/course-builder): UbD-driven learning operations. Build reusable competency requirements, verify them in the field, and see workforce gaps.
 
 ## What it does
