@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const html = readFileSync('dist/index.html', 'utf8');
-assert.match(html, /<title>Construction Workforce Readiness Program \| PulseOS<\/title>/);
+assert.match(html, /<title>OJT Training \| PulseOS<\/title>/);
 assert.match(html, /href="\/pulseos-manifest.json"/);
 assert.match(html, /href="\/pulseos-icon-512.webp"/);
 function check(directory) {
@@ -30,9 +30,9 @@ console.log('PulseOS workforce tools guard passed: no fabricated worker views, r
 
 // Each public entry needs its own crawlable metadata, not only a client-side title.
 const programHtml = readFileSync('dist/construction-workforce-readiness/index.html', 'utf8');
-assert.match(programHtml, /<title>Construction Workforce Readiness Program \| PulseOS<\/title>/);
+assert.match(programHtml, /<title>OJT Training \| PulseOS<\/title>/);
 assert.match(programHtml, /rel="canonical" href="https:\/\/pulseosplatform.com\/construction-workforce-readiness"/);
-assert.match(programHtml, /meta name="description" content="12-week self-paced construction workforce readiness program\./);
+assert.match(programHtml, /meta name="description" content="Construction OJT training\./);
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
 assert.match(sitemap, /<loc>https:\/\/pulseosplatform.com\/construction-workforce-readiness<\/loc>/);
 assert.match(readFileSync('dist/llms.txt', 'utf8'), /https:\/\/pulseosplatform.com\/construction-workforce-readiness/);

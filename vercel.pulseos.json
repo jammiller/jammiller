@@ -83,6 +83,15 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/ojt-learning",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
