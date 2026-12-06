@@ -92,6 +92,15 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/course-builder",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

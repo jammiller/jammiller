@@ -24,7 +24,7 @@ const workforce = readFileSync('src/components/pulseos/WorkforceMode.tsx', 'utf8
 assert.doesNotMatch(workforce, /James Carter|Competency Passport|Schedule field verification|label="Role readiness"/i);
 assert.match(workforce, /label="Competency library"/);
 assert.match(workforce, /\['library', 'Competency Library', Layers3/);
-assert.match(workforce, /\['roles', 'Role Builder', Wrench/);
+assert.match(workforce, /\['roles', 'Job Competencies', Wrench/);
 assert.match(workforce, /\['ojt', 'OJT & Compliance', Clock3/);
 console.log('PulseOS workforce tools guard passed: no fabricated worker views, retained library and tabs.');
 
@@ -39,9 +39,8 @@ assert.match(readFileSync('dist/llms.txt', 'utf8'), /https:\/\/pulseosplatform.c
 console.log('PulseOS program page guard passed: dedicated metadata, sitemap, and llms.txt.');
 
 for (const [route, title] of Object.entries({
-  'course-builder': 'Course Builder — PulseOS Platform',
   'competency-library': 'Competency Library | PulseOS',
-  'role-builder': 'Role Builder | PulseOS',
+  'role-builder': 'Job Competencies | PulseOS',
   'ojt-compliance': 'OJT &amp; Compliance | PulseOS',
 })) {
   const page = readFileSync(`dist/${route}/index.html`, 'utf8');
@@ -49,7 +48,7 @@ for (const [route, title] of Object.entries({
   assert.ok(page.includes(`rel="canonical" href="https://pulseosplatform.com/${route}"`));
   assert.ok(sitemap.includes(`<loc>https://pulseosplatform.com/${route}</loc>`));
 }
-assert.doesNotMatch(sitemap, /ojt-workspace|foreman|assessments|analytics|education/);
+assert.doesNotMatch(sitemap, /course-builder|ojt-workspace|foreman|assessments|analytics|education/);
 for (const path of ['src/components/PulseOS.tsx', 'src/components/pulseos/PulseOSClientView.tsx']) {
   assert.doesNotMatch(readFileSync(path, 'utf8'), /book a demo|calendar\.app\.google/i);
 }

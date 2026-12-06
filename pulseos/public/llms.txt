@@ -1,18 +1,18 @@
 # PulseOS OJT Training
 
-> Construction OJT course access: $399 one-time fee. No academy/student offer or subscription. Checkout stays closed until real course content and payment setup are ready.
+> Construction OJT course access: $399 one-time fee. No recurring subscription. Checkout stays closed until real course content and payment setup are ready.
 
 - Verified payment unlocks all published OJT courses for the purchasing learner account.
 - A provisioned, assigned foreman selects each learner's job title to define required competency courses.
 - Learners can browse the full paid library or filter their required job courses.
 - The reference framework contains 35 construction competencies and eight job-title mappings. These definitions are not a complete course curriculum.
-- Payment never grants foreman or administrator permissions. Course access does not itself certify competence, issue an OSHA card, or satisfy agency requirements.
+- Payment grants course access only. Course access does not itself certify competence, issue an OSHA card, or satisfy agency requirements.
 
 ## Pages
 
 - [OJT training](https://pulseosplatform.com/construction-workforce-readiness): OJT overview, $399 one-time fee, and enrollment information.
 - [Competency Library](https://pulseosplatform.com/competency-library): Public construction competency reference.
-- [Role Builder](https://pulseosplatform.com/role-builder): Reference job-title competency requirements.
+- [Job Competencies](https://pulseosplatform.com/role-builder): Reference job-title competency requirements.
 - [OJT & Compliance](https://pulseosplatform.com/ojt-compliance): Field evidence and program recordkeeping information.
 
 ## Contact

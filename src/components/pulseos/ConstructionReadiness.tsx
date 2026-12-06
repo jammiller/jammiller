@@ -10,7 +10,7 @@ const navigation = [
   ['Contact', 'contact'],
 ];
 const subjects = [
-  'Safety', 'Technical Skills', 'Quality', 'Productivity', 'Leadership', 'Professional Behaviors',
+  'Safe Work Practices', 'Hands-on Job Skills', 'Workmanship & Quality', 'Work Planning', 'Crew Leadership', 'Communication & Accountability',
 ];
 const credentials = [
   'Access to all published OJT courses after verified payment',
@@ -37,7 +37,7 @@ export function ConstructionReadiness({ isHome = false }: { isHome?: boolean }) 
         <section id="program" className="bg-navy-950 text-white">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.3fr_1fr] lg:items-center">
             <div>
-              <p className="text-sm font-bold uppercase tracking-widest text-gold-300">Training & apprenticeship readiness</p>
+              <p className="text-sm font-bold uppercase tracking-widest text-gold-300">On-the-job training</p>
               <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">OJT Training &amp; Job Competencies</h1>
               {isHome && <p className="mt-5 text-xl font-semibold text-gold-300">Readiness is proven by evidence, not course completion.</p>}
               <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">Build construction job competencies through OJT learning and supervised field practice. Your assigned foreman selects your job title and required competency courses.</p>
@@ -73,12 +73,31 @@ export function ConstructionReadiness({ isHome = false }: { isHome?: boolean }) 
           <section aria-labelledby="receive-heading" className="rounded-3xl bg-white p-6 sm:p-8">
             <h2 id="receive-heading" className="text-3xl font-bold">What you’ll receive</h2>
             <ul className="mt-6 grid gap-5 sm:grid-cols-2">{credentials.map((credential) => <li key={credential} className="flex gap-3 text-base leading-7"><CheckCircle2 aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-gold-800" /><span>{credential}</span></li>)}</ul>
-            <p className="mt-6 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">Course access does not certify competence, issue an OSHA card, or grant foreman or administrator privileges. Practical competency and agency requirements still require authorized review.</p>
+            <p className="mt-6 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">Course access does not certify competence or issue an OSHA card. Practical competency and agency requirements still require authorized review.</p>
           </section>
 
           <section aria-labelledby="about-heading" className="max-w-4xl">
             <h2 id="about-heading" className="text-3xl font-bold">About the program</h2>
-            <p className="mt-5 text-lg leading-8 text-slate-600">PulseOS organizes construction OJT around job competencies: safety, technical skills, quality, productivity, leadership, and professional behaviors. Its reference framework contains 35 competencies and eight job-title mappings. Course completion alone is not proof of competence; supervisors review actual field evidence and applicable requirements.</p>
+            <p className="mt-5 text-lg leading-8 text-slate-600">PulseOS organizes construction OJT around job competencies: safe work practices, hands-on job skills, quality, work planning, crew leadership, and professional conduct. Training requirements vary by job title and the work being performed. Course completion alone is not proof of competence; supervisors review actual field evidence and applicable requirements.</p>
+          </section>
+
+          <section aria-labelledby="ojt-practice-heading">
+            <h2 id="ojt-practice-heading" className="text-3xl font-bold">How effective OJT works</h2>
+            <div className="mt-6 grid gap-5 md:grid-cols-3">{[
+              ['Prepare for the task', 'Review the work steps, site hazards, required protective equipment, and limits of your authorization with your foreman before starting. Stop and ask when instructions or conditions are unclear.'],
+              ['Watch, explain, then practice', 'Observe an authorized worker demonstrate the task. Explain the key steps and precautions back to your supervisor, then practice under the level of supervision the task requires.'],
+              ['Review evidence and repeat', 'Ask for feedback on safety, accuracy, and work quality. Record what you practiced and what needs improvement. Repeat under supervision until the required performance can be demonstrated.'],
+            ].map(([title, detail]) => <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6"><h3 className="text-xl font-bold">{title}</h3><p className="mt-3 leading-7 text-slate-600">{detail}</p></article>)}</div>
+          </section>
+          <section aria-labelledby="ojt-evidence-heading" className="rounded-3xl bg-white p-6 sm:p-8">
+            <h2 id="ojt-evidence-heading" className="text-3xl font-bold">What to record after supervised practice</h2>
+            <ul className="mt-5 list-disc space-y-3 pl-6 leading-7 text-slate-600">
+              <li>The date, job task, work conditions, and time spent practicing.</li>
+              <li>The competency practiced and the precautions followed.</li>
+              <li>What the foreman observed, feedback received, and the next practice goal.</li>
+              <li>Any program-required evidence, retained only through approved reporting procedures.</li>
+            </ul>
+            <p className="mt-5 text-sm leading-6 text-slate-600">A training record is evidence of activity, not automatic qualification. Follow site rules, required authorizations, and the sponsoring program’s review requirements.</p>
           </section>
 
           <TrainingPricing />
@@ -120,7 +139,7 @@ export function ProgramFooter({ sectionBase = '' }: { sectionBase?: string }) {
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-2">
           <div>
             <h2 className="text-2xl font-bold">Contact PulseOS</h2>
-            <p className="mt-3 max-w-md text-sm leading-6 text-slate-200">Questions about training, enrollment, or a school, workforce, or employer partnership? Get in touch.</p>
+            <p className="mt-3 max-w-md text-sm leading-6 text-slate-200">Questions about OJT enrollment, supervised practice, job competencies, or foreman review? Get in touch.</p>
             <address className="mt-5 space-y-3 text-sm not-italic leading-6 text-slate-200">
               <p><a href="tel:+18508309910" className="underline underline-offset-4">850-830-9910</a></p>
               <p><a href="mailto:james@datapulsesocial.com" className="break-words underline underline-offset-4">james@datapulsesocial.com</a></p>
@@ -131,8 +150,8 @@ export function ProgramFooter({ sectionBase = '' }: { sectionBase?: string }) {
             <a href="/" className="underline underline-offset-4">Home</a>
             {navigation.map(([label, id]) => <a key={id} href={`${sectionBase}#${id}`} className="underline underline-offset-4">{label}</a>)}
             <a href={programUrl} className="basis-full underline underline-offset-4">OJT Training</a>
-            <a href="/course-builder" className="underline underline-offset-4">Course Builder</a>
-            <a href="/role-builder" className="underline underline-offset-4">Role Builder</a>
+            <a href="/ojt-learning" className="underline underline-offset-4">OJT courses &amp; enrollment</a>
+            <a href="/role-builder" className="underline underline-offset-4">Job Competencies</a>
             <a href="/ojt-compliance" className="underline underline-offset-4">OJT &amp; Compliance</a>
             <a href="/competency-library" className="underline underline-offset-4">Competency Library</a>
           </nav>
