@@ -54,6 +54,7 @@ LANGUAGE sql SECURITY DEFINER SET search_path = '' AS $$
   );
 $$;
 REVOKE ALL ON FUNCTION public.pulseos_training_status() FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.pulseos_training_status() FROM anon;
 GRANT EXECUTE ON FUNCTION public.pulseos_training_status() TO authenticated;
 
 -- A foreman chooses only approved static job titles for their owner-assigned learners.
@@ -81,6 +82,7 @@ BEGIN
 END;
 $$;
 REVOKE ALL ON FUNCTION public.pulseos_assign_training_job(uuid,text) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.pulseos_assign_training_job(uuid,text) FROM anon;
 GRANT EXECUTE ON FUNCTION public.pulseos_assign_training_job(uuid,text) TO authenticated;
 
 -- Refund/dispute tombstones survive delivery before checkout completion.
@@ -104,4 +106,5 @@ BEGIN
 END;
 $$;
 REVOKE ALL ON FUNCTION public.pulseos_settle_training_payment(text,text,boolean) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.pulseos_settle_training_payment(text,text,boolean) FROM anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.pulseos_settle_training_payment(text,text,boolean) TO service_role;

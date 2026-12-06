@@ -17,6 +17,7 @@ const foreman = '00000000-0000-4000-a000-000000000003';
 await db.exec(`CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role; CREATE SCHEMA auth;
 CREATE TABLE auth.users(id uuid PRIMARY KEY);
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql AS $$ SELECT nullif(current_setting('test.uid',true),'')::uuid $$;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon, authenticated;
 GRANT USAGE ON SCHEMA public,auth TO anon,authenticated,service_role;
 INSERT INTO auth.users VALUES ('${a}'),('${b}'),('${foreman}');`);
 await db.exec(readFileSync('supabase/migrations/20261206190000_pulseos_ojt_purchases.sql','utf8'));

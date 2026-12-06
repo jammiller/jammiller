@@ -6,6 +6,16 @@ import { roles } from '../../lib/competency-foundation';
 type Course = { id: string; title: string; content: string; competency_codes: string[] };
 type Assignment = { learner_id: string; learner_label: string; job_title: string | null; competency_codes: string[] };
 type Access = { paid: boolean; foreman: boolean; catalog_ready: boolean };
+
+async function checkoutErrorMessage(error: unknown): Promise<string | null> {
+  if (typeof error !== 'object' || error === null || !('context' in error) || !(error.context instanceof Response)) return null;
+  let body: unknown;
+  try { body = await error.context.clone().json(); } catch { return null; }
+  return typeof body === 'object' && body !== null && 'error' in body && typeof body.error === 'string'
+    ? body.error
+    : null;
+}
+
 export function OJTLearning() {
   const { user, loading, signIn, signUp, signOut, passwordRecovery, updatePassword } = usePulseOSAuth();
   const [email, setEmail] = useState('');
@@ -68,14 +78,24 @@ export function OJTLearning() {
   const course = courses.find(c => c.id === selected);
   async function checkout() {
     if (busy) return;
+    const version = requestVersion.current;
     setBusy(true); setMessage('');
     try {
       const { data, error } = await supabase.functions.invoke('pulseos-ojt-checkout', { body: { action: 'checkout' } });
-      if (error || !data?.url) throw new Error('Checkout is not available yet. No new payment has been taken. If previously charged, refresh access instead.');
+      if (version !== requestVersion.current) return;
+      if (error) {
+        const message = await checkoutErrorMessage(error);
+        if (version !== requestVersion.current) return;
+        throw new Error(message ?? 'Checkout is not available yet. No new payment has been taken. If previously charged, refresh access instead.');
+      }
+      if (!data?.url) throw new Error('Checkout is not available yet. No new payment has been taken. If previously charged, refresh access instead.');
       const url = new URL(data.url);
       if (url.origin !== window.location.origin && url.hostname !== 'checkout.stripe.com') throw new Error('Invalid checkout destination.');
       window.location.assign(url.href);
-    } catch (error) { setMessage(error instanceof Error ? error.message : 'Checkout unavailable.'); }
+    } catch (error) {
+      if (version !== requestVersion.current) return;
+      setMessage(error instanceof Error ? error.message : 'Checkout unavailable.');
+    }
     finally { setBusy(false); }
   }
   return <main className="mx-auto min-h-screen max-w-5xl space-y-6 px-5 py-10 text-navy-950">
@@ -85,7 +105,7 @@ export function OJTLearning() {
       <h2 className="text-xl font-bold">{register ? 'Create your learner account' : 'Sign in to OJT training'}</h2><p className="mt-3">Use your own account so your payment unlocks your courses. Purchasing never grants administrator or foreman permissions.</p>
       <form className="mt-5 space-y-4" onSubmit={async e => { e.preventDefault(); setBusy(true); try { const result = await (register ? signUp : signIn)(email, password); setMessage(result.error ?? (register ? 'Account created. Check your email if confirmation is required, then sign in.' : 'Signed in.')); } finally { setBusy(false); } }}>
         <label className="block">Email<input name="email" className="field" type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} /></label>
-        <label className="block">Password<input name="password" className="field" type="password" minLength={8} required autoComplete={register ? 'new-password' : 'current-password'} value={password} onChange={e => setPassword(e.target.value)} /></label>
+        <label className="block">Password<input name="password" className="field" type="password" minLength={register ? 8 : undefined} required autoComplete={register ? 'new-password' : 'current-password'} value={password} onChange={e => setPassword(e.target.value)} /></label>
         <button disabled={busy} className="button">{busy ? 'Please wait…' : register ? 'Create account' : 'Sign in'}</button>
       </form><button className="mt-4 underline" onClick={() => { setRegister(!register); setMessage(''); }}>{register ? 'Already have an account? Sign in' : 'New learner? Create account'}</button>
     </section> : <>
