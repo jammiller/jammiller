@@ -13,7 +13,8 @@ function load(file,mocks={}) {
  return module.exports;
 }
 const pricing=load('src/components/pulseos/TrainingPricing.tsx');
-const program=load('src/components/pulseos/ConstructionReadiness.tsx',{'./TrainingPricing':pricing});
+const enrollment=load('src/components/pulseos/PublicEnrollmentForm.tsx',{'../../lib/supabaseClient':{supabase:{}}});
+const program=load('src/components/pulseos/ConstructionReadiness.tsx',{'./TrainingPricing':pricing,'./PublicEnrollmentForm':enrollment});
 const ojt=load('src/components/pulseos/OJTPublicPage.tsx',{'./TrainingPricing':pricing,'./ConstructionReadiness':program});
 const competencies=load('src/lib/competency-foundation.ts');
 const workforce=load('src/components/pulseos/WorkforceMode.tsx',{'./OJTCompliance':{OJTCompliance:()=>null},'../../lib/competency-foundation':competencies});
@@ -23,6 +24,13 @@ for(const [Component,props] of [[program.ConstructionReadiness,{isHome:true}],[p
  assert.doesNotMatch(text,/\bstudents?\b|\bacademy\b|\bschools?\b|software|platforms?|business services|course builder|role builder|UbD|analytics|curriculum architecture|engagement tools|your stack|partnership/i);
  assert.doesNotMatch(html,/href="\/(course-builder|learning-intelligence)/);
  assert.match(text,/OJT/);
+ if(Component===program.ConstructionReadiness) {
+  assert.match(html,/id="enrollment-form"/);
+  assert.match(html,/name="fullName"/);
+  assert.match(html,/name="phone"/);
+  assert.match(html,/href="#enrollment-form"/);
+  assert.match(text,/Submit enrollment request/);
+ }
 }
 const home=renderToStaticMarkup(React.createElement(program.ConstructionReadiness));
 assert.match(home,/How effective OJT works/);

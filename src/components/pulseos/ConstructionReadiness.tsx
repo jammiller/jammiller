@@ -1,3 +1,4 @@
+import { PublicEnrollmentForm } from './PublicEnrollmentForm';
 import { TrainingPricing } from './TrainingPricing';
 import { ArrowRight, Award, CheckCircle2, Clock3, HardHat } from 'lucide-react';
 
@@ -43,7 +44,7 @@ export function ConstructionReadiness({ isHome = false }: { isHome?: boolean }) 
               <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">Build construction job competencies through OJT learning and supervised field practice. Your assigned foreman selects your job title and required competency courses.</p>
               <p className="mt-5 flex items-start gap-3 text-sm leading-6 text-slate-200"><Award aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-gold-300" />One OJT library. Job-specific required learning. No subscription.</p>
               <div className="mt-7 flex flex-wrap items-center gap-5">
-                <a href={isHome ? `${programUrl}#enroll` : '#enroll'} className={primaryButton}>{isHome ? 'Enroll Now' : 'Start Your Training'}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
+                <a href="#enrollment-form" className={primaryButton}>{isHome ? 'Enroll Now' : 'Start Your Training'}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
                 <span className="text-sm text-slate-200">OJT training $399 · One-time fee</span>
               </div>
             </div>
@@ -58,7 +59,7 @@ export function ConstructionReadiness({ isHome = false }: { isHome?: boolean }) 
                   ['Enrollment', 'Checkout opens after course content and payment setup are ready'],
                 ].map(([label, detail]) => <div key={label}><dt className="font-bold text-gold-300">{label}</dt><dd className="mt-1 text-slate-200">{detail}</dd></div>)}
               </dl>
-              <a href={isHome ? programUrl : '#enroll'} className={`${primaryButton} mt-7 w-full`}>Start Your Training</a>
+              <a href="#enrollment-form" className={`${primaryButton} mt-7 w-full`}>Start Your Training</a>
             </aside>
           </div>
         </section>
@@ -104,10 +105,12 @@ export function ConstructionReadiness({ isHome = false }: { isHome?: boolean }) 
 
           <section id="enroll" aria-labelledby="enroll-heading">
             <h2 id="enroll-heading" className="text-3xl font-bold">How to enroll</h2>
-            <p className="mt-4 text-lg text-slate-600">Create an OJT learner account. Checkout remains closed until real courses and payment configuration are ready.</p>
+            <p className="mt-4 text-lg text-slate-600">Start with the enrollment request form below; no account or payment is needed. For paid course access, create an OJT learner account. Checkout remains closed until real courses and payment configuration are ready.</p>
             <p className="mt-4 text-base leading-7">For enrollment information, email <a href="mailto:james@datapulsesocial.com?subject=Construction%20Workforce%20Readiness%20enrollment" className="font-semibold underline underline-offset-4">james@datapulsesocial.com</a> or call <a href="tel:+18508309910" className="font-semibold underline underline-offset-4">850-830-9910</a>.</p>
+            <p className="mt-6"><a className={primaryButton} href="#enrollment-form">Open enrollment form</a></p>
             <ol className="mt-7 space-y-5">{enrollmentSteps.map((step, index) => <li key={step} className="flex items-center gap-4"><span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy-950 text-sm font-bold text-gold-300">{index + 1}</span><span className="flex flex-wrap items-center gap-x-4 gap-y-2 text-base leading-7">{step}{index === 0 && <a href="/ojt-learning" className="font-bold underline underline-offset-4">Open OJT enrollment</a>}</span></li>)}</ol>
             <p className="mt-6"><a className={primaryButton} href="/ojt-learning">Open OJT enrollment &amp; courses</a></p>
+            <PublicEnrollmentForm />
           </section>
         </div>
       </main>
