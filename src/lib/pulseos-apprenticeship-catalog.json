@@ -1,0 +1,801 @@
+[
+  {
+    "key": "standard_01",
+    "scope": "program",
+    "title": "Skilled occupation",
+    "citation": "29.5(b)(1)",
+    "details": "Retain the organized written program standards subscribed to by the sponsor, covering employment, training and supervision in a skilled occupation.",
+    "fields": [
+      "Occupation and employment terms",
+      "Sponsor subscription/signature reference",
+      "Standards version and effective date"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_02",
+    "scope": "program",
+    "title": "Term and approach",
+    "citation": "29.5(b)(2)",
+    "details": "Sponsor selects time-based (at least 2,000 OJL hours), competency-based (OJL plus sponsor-verified assessment), or hybrid (minimum hours plus competency), subject to agency approval.",
+    "fields": [
+      "Term and approach",
+      "Agency approval reference",
+      "OJL integration and assessment method"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_03",
+    "scope": "program",
+    "title": "Work-process schedule",
+    "citation": "29.5(b)(3)",
+    "details": "Supervised work processes with approximate time in each major process.",
+    "fields": [
+      "Processes and approximate hours"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_04",
+    "scope": "program",
+    "title": "Related instruction and instructors",
+    "citation": "29.5(b)(4)",
+    "details": "144 hours/year is recommended, not a universal statutory minimum. Instructors need state vocational qualifications OR subject expertise, AND teaching/adult-learning training.",
+    "fields": [
+      "Annual instruction hours and delivery",
+      "Instructor qualifications",
+      "Teaching and adult-learning training"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_05",
+    "scope": "program",
+    "title": "Wage progression",
+    "citation": "29.5(b)(5)",
+    "details": "Progressively increasing wages; applicable federal/state/CBA wage floor.",
+    "fields": [
+      "Wage steps and skill triggers",
+      "Applicable wage floor"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_06",
+    "scope": "program",
+    "title": "Periodic evaluation",
+    "citation": "29.5(b)(6)",
+    "details": "Review job performance and related instruction; maintain progress records.",
+    "fields": [
+      "Review schedule and evaluation method"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_07",
+    "scope": "program",
+    "title": "Supervision ratio",
+    "citation": "29.5(b)(7)",
+    "details": "Numeric apprentice-to-journeyworker ratio and its job-site/workforce/department/plant application.",
+    "fields": [
+      "Numeric ratio and application"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_08",
+    "scope": "program",
+    "title": "Probation",
+    "citation": "29.5(b)(8)",
+    "details": "Full completion credit; no longer than 25% of term or one year, whichever is shorter.",
+    "fields": [
+      "Probation duration",
+      "Full term and probation calculation",
+      "Completion credit"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_09",
+    "scope": "program",
+    "title": "Safe training",
+    "citation": "29.5(b)(9)",
+    "details": "Adequate safe equipment/facilities, supervision and safety instruction in OJL and related instruction.",
+    "fields": [
+      "Facilities and equipment",
+      "Safety instruction and supervision"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_10",
+    "scope": "program",
+    "title": "Entry qualifications",
+    "citation": "29.5(b)(10)",
+    "details": "Minimum eligible starting age is 16.",
+    "fields": [
+      "Entry qualifications and minimum age"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_11",
+    "scope": "program",
+    "title": "Written agreements",
+    "citation": "29.5(b)(11)",
+    "details": "Written agreement meeting \u00a729.7 or recognized state law, incorporating standards.",
+    "fields": [
+      "Agreement policy and standards reference"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_12",
+    "scope": "program",
+    "title": "Advanced credit",
+    "citation": "29.5(b)(12)",
+    "details": "Equal treatment for prior competency, experience, training and skills; commensurate wages.",
+    "fields": [
+      "Credit policy and wage placement"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_13",
+    "scope": "program",
+    "title": "Transfers",
+    "citation": "29.5(b)(13)",
+    "details": "Apprentice and affected sponsors agree; provide OJL/instruction transcript, same occupation, new agreement for a new sponsor.",
+    "fields": [
+      "Transfer policy and transcript process"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_14",
+    "scope": "program",
+    "title": "Qualified personnel",
+    "citation": "29.5(b)(14)",
+    "details": "Qualified trainers and adequate on-the-job supervision.",
+    "fields": [
+      "Personnel qualifications and supervision"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_15",
+    "scope": "program",
+    "title": "Completion recognition",
+    "citation": "29.5(b)(15)",
+    "details": "Completion certificate is issued by the Registration Agency, not PulseOS.",
+    "fields": [
+      "Agency certificate process"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_16",
+    "scope": "program",
+    "title": "Interim credentials",
+    "citation": "29.5(b)(16)",
+    "details": "Optional only for competency/hybrid programs choosing interim credentials; identify components and assessment.",
+    "fields": [
+      "Credential components and assessment, or reason not used"
+    ],
+    "gate": true,
+    "optional": true,
+    "notice": false
+  },
+  {
+    "key": "standard_17",
+    "scope": "program",
+    "title": "Registration Agency",
+    "citation": "29.5(b)(17)",
+    "details": "Identify agency and current contact information. Florida sponsors should confirm FLDOE Office of Apprenticeship and the current regional representative; do not assume a contact remains current.",
+    "fields": [
+      "Agency name",
+      "Agency address, phone and email",
+      "Sponsor contact details"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_18",
+    "scope": "program",
+    "title": "Program registration and amendments",
+    "citation": "29.5(b)(18)",
+    "details": "Registration/cancellation/deregistration process; promptly submit standards amendments for approval.",
+    "fields": [
+      "Registration and amendment procedures"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_19",
+    "scope": "program",
+    "title": "Agreement registration and notices",
+    "citation": "29.5(b)(19)",
+    "details": "Register agreements/amendments; notify completions, transfers, suspensions, cancellations and reasons.",
+    "fields": [
+      "Registration and notice procedures"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_20",
+    "scope": "program",
+    "title": "Probationary cancellation",
+    "citation": "29.5(b)(20)",
+    "details": "Either party can cancel during probation without stated cause; no adverse completion-rate impact.",
+    "fields": [
+      "Probationary cancellation policy"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_21",
+    "scope": "program",
+    "title": "Equal opportunity / Part 30",
+    "citation": "29.5(b)(21)",
+    "details": "Retain pledge, applicable affirmative-action program and selection method, or approved parallel state-plan requirements. Part 30 has additional obligations; this checklist is not a full Part 30 audit.",
+    "fields": [
+      "EEO pledge",
+      "Affirmative-action applicability and plan",
+      "Selection method",
+      "Part 30 conformity statement"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_22",
+    "scope": "program",
+    "title": "Complaint authority",
+    "citation": "29.5(b)(22)",
+    "details": "Individual authorized to receive, process and dispose of complaints.",
+    "fields": [
+      "Name, address, phone and email",
+      "Complaint process"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "standard_23",
+    "scope": "program",
+    "title": "Record retention",
+    "citation": "29.5(b)(23)",
+    "details": "Maintain all apprenticeship records required by OA/SAA and applicable law. Confirm retention periods, access controls and agency-specific records; Part 29 does not give one universal retention period here.",
+    "fields": [
+      "Retention policy and legal sources",
+      "Access and production process"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "agreement_a",
+    "scope": "apprentice",
+    "title": "Signed parties",
+    "citation": "29.7(a)",
+    "details": "Retain executed agreement: apprentice and sponsor/employer; guardian signature if minor. Typed names in this form are not signatures.",
+    "fields": [
+      "Apprentice and sponsor/employer names",
+      "Signature dates and guardian applicability"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "agreement_b",
+    "scope": "apprentice",
+    "title": "Birth date / voluntary SSN",
+    "citation": "29.7(b)",
+    "details": "Date of birth is required. SSN is voluntary; do not enter SSNs in these fields. Retain any voluntarily supplied SSN only in an appropriately protected signed agreement.",
+    "fields": [
+      "Date of birth"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "agreement_c",
+    "scope": "apprentice",
+    "title": "Sponsor and agency contacts",
+    "citation": "29.7(c)",
+    "details": "Agreement contains sponsor and Registration Agency contacts.",
+    "fields": [
+      "Sponsor contact",
+      "Agency contact"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "agreement_d",
+    "scope": "apprentice",
+    "title": "Occupation, start and term",
+    "citation": "29.7(d)",
+    "details": "Agreement states occupation, beginning date and duration.",
+    "fields": [
+      "Occupation",
+      "Beginning date",
+      "Duration"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "agreement_e",
+    "scope": "apprentice",
+    "title": "OJL, competencies and instruction",
+    "citation": "29.7(e)",
+    "details": "Time-based OJL hours OR competency skill sets and OJL OR hybrid minimum hours and skills; related instruction hours (144/year recommended).",
+    "fields": [
+      "Approach and OJL hours/component",
+      "Skill sets or time-based reference",
+      "Related instruction hours"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "agreement_f",
+    "scope": "apprentice",
+    "title": "Work processes",
+    "citation": "29.7(f)",
+    "details": "Schedule and approximate time in each process.",
+    "fields": [
+      "Work processes and time allocations"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "agreement_g",
+    "scope": "apprentice",
+    "title": "Wages and instruction compensation",
+    "citation": "29.7(g)",
+    "details": "Graduated wages; state whether required related instruction is compensated.",
+    "fields": [
+      "Graduated wage schedule",
+      "Instruction compensation terms"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "agreement_h",
+    "scope": "apprentice",
+    "title": "Probation and cancellation terms",
+    "citation": "29.7(h)",
+    "details": "Specific probation period; post-probation apprentice-request cancellation or sponsor good cause, notice, corrective opportunity and written final notices.",
+    "fields": [
+      "Probation period",
+      "Post-probation notice and corrective-action terms"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "agreement_i",
+    "scope": "apprentice",
+    "title": "Incorporated standards",
+    "citation": "29.7(i)",
+    "details": "Identify standards in force at execution and amendments during agreement.",
+    "fields": [
+      "Standards version and incorporation reference"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "agreement_j",
+    "scope": "apprentice",
+    "title": "Equal opportunity statement",
+    "citation": "29.7(j)",
+    "details": "Cover race, color, religion, national origin, sex, sexual orientation, age 40+, genetic information and disability.",
+    "fields": [
+      "Agreement EEO statement/reference"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "agreement_k",
+    "scope": "apprentice",
+    "title": "Controversy authority",
+    "citation": "29.7(k)",
+    "details": "Name, address, phone/email of authority for unresolved agreement controversies.",
+    "fields": [
+      "Authority contact and dispute procedure"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "agreement_l",
+    "scope": "apprentice",
+    "title": "Demographic request",
+    "citation": "29.7(l)",
+    "details": "Retain evidence that race, sex, ethnicity and disability data were requested. Do not require disclosure or record sensitive responses in general notes.",
+    "fields": [
+      "Request date, method and protected record reference"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "registration",
+    "scope": "program",
+    "title": "Sponsor registration",
+    "citation": "29.2; 29.3(a)\u2013(b),(f); 29.13",
+    "details": "Sponsor operates/registers program; a software platform is not itself registered merely by keeping records. Confirm recognized agency and state requirements.",
+    "fields": [
+      "Sponsor registration number",
+      "Agency recognition and state-law source",
+      "Registration date and status"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "occupation",
+    "scope": "program",
+    "title": "Apprenticeable occupation",
+    "citation": "29.4",
+    "details": "Structured supervised OJL, recognized occupation, related instruction, occupation requiring at least 2,000 hours OJL; distinguish occupation eligibility from competency-based individual term.",
+    "fields": [
+      "Industry recognition",
+      "Structured OJL and related instruction",
+      "Occupation duration basis"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "agency_review",
+    "scope": "program",
+    "title": "Agency review calendar",
+    "citation": "29.3(g)\u2013(h)",
+    "details": "Retain provisional one-year review, first full-cycle review, and subsequent reviews at least every five years. Agency performs reviews; sponsor tracks dates.",
+    "fields": [
+      "Review type",
+      "Registration/cycle date",
+      "Review due date",
+      "Outcome or pending status"
+    ],
+    "gate": false,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "amendment",
+    "scope": "program",
+    "title": "Standards amendment",
+    "citation": "29.3(i)",
+    "details": "Track submission/receipt, agency decision within 90 days, and acknowledgment within 90 days of approval. These are agency duties, not an automatic approval.",
+    "fields": [
+      "Version and change",
+      "Agency receipt date",
+      "Decision due date",
+      "Decision and date or pending",
+      "Acknowledgment due date and status"
+    ],
+    "gate": false,
+    "optional": true,
+    "notice": false
+  },
+  {
+    "key": "union",
+    "scope": "program",
+    "title": "Union consultation",
+    "citation": "29.3(j)\u2013(k)",
+    "details": "Retain written agreement/no objection for participating union; otherwise furnish application/program to existing bargaining union and allow 45 days for comments before final action. Record no-CBA basis if applicable.",
+    "fields": [
+      "Union participation or no-CBA basis",
+      "Agreement or delivery date and reference",
+      "Comment window and final-action date"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "performance",
+    "scope": "program",
+    "title": "Program performance and active apprentices",
+    "citation": "29.6",
+    "details": "At least one registered apprentice, with gaps no longer than one year; agency QA, EEO reviews, completion rates versus national average and technical assistance. Exclude probation cancellations from adverse completion-rate treatment.",
+    "fields": [
+      "Active apprentice roster or gap dates",
+      "QA and EEO review",
+      "Completion cohort, rate and national comparator",
+      "Technical assistance or no-action basis"
+    ],
+    "gate": false,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "individual_registration",
+    "scope": "apprentice",
+    "title": "Individual registration",
+    "citation": "29.3(c)\u2013(d)",
+    "details": "Retain filed agreement or agency-approved master agreement and apprentice data listing. If probationary apprentice is not individually registered, record separate probation notice event within 45 days of employment.",
+    "fields": [
+      "Registration method",
+      "Filing date and agency reference"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "instruction",
+    "scope": "apprentice",
+    "title": "Related-instruction session",
+    "citation": "29.5(b)(4),(6)",
+    "details": "Repeat for each session; retain hours, instructor qualifications/training and evaluation. Sponsor confirms annual target against approved standards.",
+    "fields": [
+      "Session date",
+      "Instruction hours",
+      "Subject and delivery method",
+      "Instructor and qualification reference",
+      "Evaluation"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "competency",
+    "scope": "apprentice",
+    "title": "Competency assessment / OJL evaluation",
+    "citation": "29.5(b)(2),(6)",
+    "details": "Sponsor-verified skill demonstrations and testing for competency/hybrid; time-based programs retain OJL performance evaluations.",
+    "fields": [
+      "Assessment date",
+      "Work process and competency",
+      "Testing method and result",
+      "Sponsor verifier and verification date"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "wages",
+    "scope": "apprentice",
+    "title": "Wage progression record",
+    "citation": "29.5(b)(5),(12)",
+    "details": "Repeat on each wage change; link to skill/progression step, payroll and any advanced credit.",
+    "fields": [
+      "Effective date",
+      "Wage and unit",
+      "Step and skill/credit basis",
+      "Payroll reference"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "progress",
+    "scope": "apprentice",
+    "title": "Periodic progress review",
+    "citation": "29.5(b)(6)",
+    "details": "Repeat according to approved program schedule; review both OJL and related instruction.",
+    "fields": [
+      "Review date",
+      "Reviewer",
+      "OJL performance",
+      "Instruction performance",
+      "Corrective actions and next review"
+    ],
+    "gate": true,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "credit",
+    "scope": "apprentice",
+    "title": "Advanced standing / credit",
+    "citation": "29.5(b)(12)",
+    "details": "Document equally applied prior-learning credit and commensurate wage placement when used.",
+    "fields": [
+      "Credit date and basis",
+      "Hours/competencies credited",
+      "Wage placement"
+    ],
+    "gate": false,
+    "optional": true,
+    "notice": false
+  },
+  {
+    "key": "transfer_record",
+    "scope": "apprentice",
+    "title": "Transfer transcript and agreement",
+    "citation": "29.5(b)(13)",
+    "details": "Provide related-instruction/OJL transcript, same occupation, affected parties consent and new agreement between sponsors. Also create transfer notice event.",
+    "fields": [
+      "Transfer date and occupation",
+      "Affected parties and consent",
+      "Transcript delivery",
+      "New sponsor agreement or same-sponsor basis"
+    ],
+    "gate": false,
+    "optional": true,
+    "notice": false
+  },
+  {
+    "key": "certificate",
+    "scope": "apprentice",
+    "title": "Agency completion certificate",
+    "citation": "29.5(b)(15)",
+    "details": "Retain agency-issued certificate after completion. Completing training in PulseOS does not issue this certificate.",
+    "fields": [
+      "Issuer",
+      "Certificate number and issue date"
+    ],
+    "gate": false,
+    "optional": false,
+    "notice": false
+  },
+  {
+    "key": "interim",
+    "scope": "apprentice",
+    "title": "Interim credential issued",
+    "citation": "29.5(b)(16)",
+    "details": "Only if approved competency/hybrid standards elect interim credentials.",
+    "fields": [
+      "Credential and issue date",
+      "Occupation component",
+      "Assessment and verifier"
+    ],
+    "gate": false,
+    "optional": true,
+    "notice": false
+  },
+  {
+    "key": "probation_notice",
+    "scope": "apprentice",
+    "title": "Probationary employment notice",
+    "citation": "29.3(d)",
+    "details": "For apprentices not individually registered: event date is employment date; submit names within 45 days.",
+    "fields": [
+      "Event date",
+      "Reason or probationary basis",
+      "Agency recipient",
+      "Notified on (leave blank until sent)",
+      "Delivery method and receipt reference"
+    ],
+    "gate": false,
+    "optional": false,
+    "notice": true
+  },
+  {
+    "key": "completion_notice",
+    "scope": "apprentice",
+    "title": "Completion notice",
+    "citation": "29.3(e)",
+    "details": "Notify agency within 45 days of successful completion. Completion in PulseOS creates an open notice automatically.",
+    "fields": [
+      "Event date",
+      "Reason or probationary basis",
+      "Agency recipient",
+      "Notified on (leave blank until sent)",
+      "Delivery method and receipt reference"
+    ],
+    "gate": false,
+    "optional": false,
+    "notice": true
+  },
+  {
+    "key": "transfer_notice",
+    "scope": "apprentice",
+    "title": "Transfer notice",
+    "citation": "29.3(e)",
+    "details": "Notify agency within 45 days; retain reasons and transfer transcript/consents.",
+    "fields": [
+      "Event date",
+      "Reason or probationary basis",
+      "Agency recipient",
+      "Notified on (leave blank until sent)",
+      "Delivery method and receipt reference"
+    ],
+    "gate": false,
+    "optional": false,
+    "notice": true
+  },
+  {
+    "key": "suspension_notice",
+    "scope": "apprentice",
+    "title": "Suspension notice",
+    "citation": "29.3(e); 29.7(h)",
+    "details": "Notify agency within 45 days; retain reasons, apprentice notice and corrective opportunity where required.",
+    "fields": [
+      "Event date",
+      "Reason or probationary basis",
+      "Agency recipient",
+      "Notified on (leave blank until sent)",
+      "Delivery method and receipt reference"
+    ],
+    "gate": false,
+    "optional": false,
+    "notice": true
+  },
+  {
+    "key": "cancellation_notice",
+    "scope": "apprentice",
+    "title": "Cancellation notice",
+    "citation": "29.3(e); 29.7(h)",
+    "details": "Notify agency within 45 days; retain reasons or probationary cancellation basis and applicable written notices.",
+    "fields": [
+      "Event date",
+      "Reason or probationary basis",
+      "Agency recipient",
+      "Notified on (leave blank until sent)",
+      "Delivery method and receipt reference"
+    ],
+    "gate": false,
+    "optional": false,
+    "notice": true
+  }
+]

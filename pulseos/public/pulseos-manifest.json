@@ -1,7 +1,7 @@
 {
-  "name": "PulseOS Platform",
+  "name": "PulseOS OJT Training",
   "short_name": "PulseOS",
-  "description": "UbD-driven learning operations. Build curriculum units with Stage 1, 2, and 3 structure, assessments, and analytics.",
+  "description": "Construction on-the-job training, job competencies, supervised practice, and foreman review.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a1a2f",

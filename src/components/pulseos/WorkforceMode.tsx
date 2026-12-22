@@ -20,35 +20,35 @@ export function WorkforceMode({ initialView = 'library' }: { initialView?: Workf
         <div className="absolute inset-0 bg-grid-dark bg-grid opacity-30" />
         <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-gold-500/10 blur-3xl" />
         <div className="relative max-w-3xl">
-          <p className="text-sm font-bold uppercase tracking-widest text-gold-300">PulseOS · Construction readiness</p>
-          <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-5xl">{view === 'roles' ? 'Role Builder' : view === 'ojt' ? 'OJT & Compliance' : 'Competency Library'}</h1>
+          <p className="text-sm font-bold uppercase tracking-widest text-gold-300">PulseOS · On-the-job training</p>
+          <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-5xl">{view === 'roles' ? 'Job Competencies' : view === 'ojt' ? 'OJT & Compliance' : 'Competency Library'}</h1>
           <p className="mt-4 text-base leading-7 text-slate-300">Readiness is proven by evidence, not course completion. Explore the competencies, role requirements, and field evidence behind construction workforce readiness.</p>
-          <div className="mt-6 flex flex-wrap gap-3"><a href="https://pulseosplatform.com/construction-workforce-readiness" className="rounded-xl bg-gold-500 px-4 py-2.5 text-sm font-bold text-navy-950 hover:bg-gold-400">Start Your Training</a><a href="/course-builder" className="rounded-xl border border-white/20 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/10">Course Builder</a><a href="/" className="rounded-xl border border-white/20 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/10">Home</a></div>
+          <div className="mt-6 flex flex-wrap gap-3"><a href="https://pulseosplatform.com/construction-workforce-readiness" className="rounded-xl bg-gold-500 px-4 py-2.5 text-sm font-bold text-navy-950 hover:bg-gold-400">Start Your Training</a><a href="/ojt-learning" className="rounded-xl border border-white/20 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/10">OJT courses</a><a href="/" className="rounded-xl border border-white/20 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/10">Home</a></div>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              ['Standards-to-curriculum map', 'Translate the standards, program outcomes, and job requirements you own into an intentional learning design.'],
-              ['Design across classroom and OJT', 'Connect instruction, assessments, work activities, and competency milestones in one curriculum architecture.'],
-              ['Evidence of readiness', 'Capture assessments, observations, approved OJT hours, and supervisor validation—not just completion.'],
-              ['Accountability visibility', 'See which standards have evidence, where gaps remain, and what needs attention before review.'],
-              ['Complements your stack', 'Use PulseOS alongside content libraries, engagement platforms, and compliance systems—the design and evidence layer they lack.'],
+              ['Know the task', 'Review the work sequence, hazards, required equipment, and the standard your foreman expects before you begin.'],
+              ['Practice under supervision', 'Observe a demonstration, explain the precautions, and practice with an authorized supervisor watching.'],
+              ['Keep useful evidence', 'Record the task, date, practice time, supervisor observations, and the feedback you will apply next time.'],
+              ['Close skill gaps', 'Use feedback to identify what needs more practice before taking on greater responsibility.'],
+              ['Know your limits', 'Training does not replace site authorization. Stop and ask your supervisor when conditions change or the work is outside your training.'],
             ].map(([title, detail]) => <div key={title} className="rounded-xl border border-white/10 bg-white/5 p-3"><p className="text-xs font-bold text-gold-300">{title}</p><p className="mt-1 text-xs leading-5 text-slate-300">{detail}</p></div>)}
           </div>
         </div>
       </section>
 
       <section className="rounded-2xl border border-gold-200 bg-gold-50 p-5 sm:p-6">
-        <div className="flex items-start gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-700" /><div><p className="text-xs font-bold uppercase tracking-wider text-gold-800">PulseOS standards-to-evidence framework</p><p className="mt-2 max-w-4xl text-sm leading-6 text-navy-900">PulseOS is the design-and-evidence layer for workforce programs: align curriculum to accountable standards, define what proficiency looks like, and retain evidence that learners are ready. It complements—not replaces—content providers, engagement tools, and compliance systems. Customers remain responsible for their applicable compliance obligations and competent-person designations.</p></div></div>
-        <div className="flex items-start gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-700" /><div><p className="text-xs font-bold uppercase tracking-wider text-gold-800">PulseOS Competency Library</p><p className="mt-1 text-sm text-slate-700">A OSHA-aligned, construction-industry competency model built for field validation. Start with a competency, then map it to roles, tasks, and evidence standards.</p></div></div>
+        <div className="flex items-start gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-700" /><div><p className="text-xs font-bold uppercase tracking-wider text-gold-800">OJT: from instruction to demonstrated work</p><p className="mt-2 max-w-4xl text-sm leading-6 text-navy-900">A clear OJT requirement describes the task, how it should be performed, and what a supervisor must observe. Practice, feedback, and documented review help establish readiness. Competent-person designations and site authorizations remain the responsibility of the employer and applicable program.</p></div></div>
+        <div className="flex items-start gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-700" /><div><p className="text-xs font-bold uppercase tracking-wider text-gold-800">PulseOS Competency Library</p><p className="mt-1 text-sm text-slate-700">Review construction job competencies, practice tasks, and examples of field evidence. Your foreman uses your assigned job title to guide required training.</p></div></div>
       </section>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Metric icon={Layers3} label="Competency library" value={competencies.length} detail="Construction accelerator" />
+        <Metric icon={Layers3} label="Competency library" value={competencies.length} detail="Construction OJT reference" />
       </div>
 
       <nav className="flex flex-wrap gap-2 border-b border-slate-200 pb-4">
         {([
           ['library', 'Competency Library', Layers3, '/competency-library'],
-          ['roles', 'Role Builder', Wrench, '/role-builder'],
+          ['roles', 'Job Competencies', Wrench, '/role-builder'],
           ['ojt', 'OJT & Compliance', Clock3, '/ojt-compliance'],
         ] as const).map(([key, label, Icon, href]) => <a key={key} href={href} aria-current={view === key ? 'page' : undefined} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${view === key ? 'border-b-2 border-gold-500 text-gold-700' : 'border-b-2 border-transparent text-slate-600 hover:text-navy-900'}`}><Icon className="h-4 w-4" />{label}</a>)}
       </nav>
@@ -65,7 +65,7 @@ export function WorkforceMode({ initialView = 'library' }: { initialView?: Workf
 
       {view === 'library' && <section className="grid gap-6 lg:grid-cols-[0.95fr_1.35fr]">
         <aside className="rounded-2xl border border-slate-200 bg-white p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Construction taxonomy</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-500">OJT skill areas</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {(['All', ...domains] as const).map(item => <button key={item} onClick={() => setDomain(item)} className={`rounded-full px-3 py-1.5 text-xs font-bold ${domain === item ? 'bg-gold-500 text-navy-950' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>{item}</button>)}
           </div>

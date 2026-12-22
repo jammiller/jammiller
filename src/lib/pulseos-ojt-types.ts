@@ -4,6 +4,7 @@ export type OJTEnrollmentStatus = 'pending' | 'active' | 'completed' | 'withdraw
 export type EvidenceStatus = 'missing' | 'in_review' | 'verified' | 'expired' | 'waived';
 
 export interface OJTProgram {
+  apprenticeship_approach?: 'time_based' | 'competency_based' | 'hybrid' | null;
   id: string;
   state_code: OJTState;
   title: string;

@@ -9,3 +9,9 @@ verify_jwt = false
 
 [functions.tremonix-lead-capture]
 verify_jwt = true
+
+[functions.pulseos-ojt-checkout]
+verify_jwt = false # Handler validates the bearer token via auth.getUser().
+
+[functions.pulseos-ojt-webhook]
+verify_jwt = false # Handler verifies the raw Stripe webhook signature.
