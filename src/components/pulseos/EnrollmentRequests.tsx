@@ -19,7 +19,7 @@ export function EnrollmentRequests() {
         .order('created_at', { ascending: true }).limit(100);
       if (loadError) throw loadError;
       setRequests(data ?? []);
-    } catch { setError('Unable to load enrollment requests. Confirm the public-enrollment migration is applied and retry.'); }
+    } catch { setError('Unable to load enrollment requests. Confirm both enrollment migrations are applied and your account is explicitly authorized by the database owner, then retry.'); }
     finally { setLoading(false); }
   }, [status]);
   useEffect(() => { void load(); }, [load]);
@@ -45,7 +45,7 @@ export function EnrollmentRequests() {
       <ul className="mt-4 space-y-3">{requests.map(request => <li key={request.id} className="rounded-xl border border-slate-200 p-4">
         <h3 className="font-bold">{request.full_name}</h3>
         <p className="mt-1 text-sm">Construction Workforce Readiness · {new Date(request.created_at).toLocaleDateString()}</p>
-        <div className="mt-2 flex flex-wrap gap-4 text-sm"><a className="underline" href={`tel:${request.phone}`}>{request.phone}</a>{request.email && <a className="break-all underline" href={`mailto:${request.email}`}>{request.email}</a>}</div>
+        <div className="mt-2 flex flex-wrap gap-4 text-sm"><a className="underline" href={`tel:${request.phone}`}>{request.phone}</a>{request.email && <a className="break-all underline" href={`mailto:${encodeURIComponent(request.email)}`}>{request.email}</a>}</div>
         <div className="mt-3 flex flex-wrap gap-4">{(['new', 'contacted', 'closed'] as const).filter(value => value !== request.status).map(value => <button key={value} disabled={saving} onClick={() => void update(request.id, value)} className="text-sm font-semibold underline disabled:opacity-50">Mark {value}</button>)}</div>
       </li>)}</ul>
     </>}
