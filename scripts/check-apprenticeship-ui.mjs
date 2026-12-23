@@ -106,6 +106,7 @@ for (const populated of [false, true]) {
   const { OJTCompliance } = load('src/components/pulseos/OJTCompliance.tsx', {
     '../../lib/supabaseClient': { supabase: db },
     './usePulseOSAuth': { usePulseOSAuth: () => ({ user: { id: 'admin' }, role: 'admin' }) },
+    './EnrollmentRequests': { EnrollmentRequests: () => null },
     './useOJTData': { useOJTData }, './ApprenticeshipRecords': { ApprenticeshipRecords: component(db) },
   });
   const tree = await mount(OJTCompliance);
