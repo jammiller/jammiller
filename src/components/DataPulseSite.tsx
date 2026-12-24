@@ -126,7 +126,7 @@ export function DataPulseSite() {
             <div className={`my-6 h-px ${service.featured ? 'bg-white/15' : 'bg-slate-100'}`} />
             <ul className="flex-1 space-y-3">{service.includes.map((item) => <li key={item} className="flex gap-2.5 text-sm"><Check className={`mt-0.5 h-4 w-4 shrink-0 ${service.featured ? 'text-gold-300' : 'text-emerald-600'}`} /><span className={service.featured ? 'text-slate-200' : 'text-slate-700'}>{item}</span></li>)}</ul>
             <p className={`mt-6 text-xs leading-relaxed ${service.featured ? 'text-slate-400' : 'text-slate-500'}`}>{service.note}</p>
-            <a href={contactHref} className={`mt-7 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition ${service.featured ? 'bg-gold-500 text-navy-950 hover:bg-gold-400' : 'bg-navy-950 text-white hover:bg-navy-800'}`}>Ask about this service <ArrowRight className="h-4 w-4" /></a>
+            <a href={`mailto:${contactEmail}?subject=${encodeURIComponent(`DataPulse Social | ${service.name}`)}`} className={`mt-7 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition ${service.featured ? 'bg-gold-500 text-navy-950 hover:bg-gold-400' : 'bg-navy-950 text-white hover:bg-navy-800'}`}>Ask about this service <ArrowRight className="h-4 w-4" /></a>
           </article>)}</div>
           <p className="mt-7 text-center text-xs text-slate-500">Introductory pricing while the service offers are being validated. All engagements are strategy-only; implementation is not included.</p>
         </div></section>
