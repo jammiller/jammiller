@@ -109,11 +109,11 @@ export function DataPulseSite() {
         <section id="approach" className="bg-softgray py-20 sm:py-24"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-700">A clearer way forward</p><h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Turn marketing activity into better business decisions.</h2><p className="mt-5 leading-relaxed text-slate-600">More content is not automatically more growth. We help you understand the audience, message, channels, and conversion path behind your results.</p></div>
           <div className="mt-12 grid gap-5 md:grid-cols-4">{[
-            [Compass, 'Assess', 'Review your current presence, positioning, and performance signals.'],
-            [Users, 'Identify', 'Clarify the audience you want to reach and the needs you can serve.'],
-            [Target, 'Prioritize', 'Choose the highest-value strategic moves for your next stage.'],
-            [LineChart, 'Measure', 'Define meaningful KPIs and a practical review rhythm.'],
-          ].map(([Icon, title, copy], i) => <article key={title as string} className="rounded-2xl border border-slate-200 bg-white p-6"><span className="text-xs font-bold text-gold-700">0{i + 1}</span><Icon className="mt-5 h-7 w-7 text-navy-800" /><h3 className="mt-5 text-lg font-bold">{title as string}</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">{copy as string}</p></article>)}</div>
+            { icon: Compass, title: 'Assess', copy: 'Review your current presence, positioning, and performance signals.' },
+            { icon: Users, title: 'Identify', copy: 'Clarify the audience you want to reach and the needs you can serve.' },
+            { icon: Target, title: 'Prioritize', copy: 'Choose the highest-value strategic moves for your next stage.' },
+            { icon: LineChart, title: 'Measure', copy: 'Define meaningful KPIs and a practical review rhythm.' },
+          ].map(({ icon: StepIcon, title, copy }, i) => <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6"><span className="text-xs font-bold text-gold-700">0{i + 1}</span><StepIcon className="mt-5 h-7 w-7 text-navy-800" /><h3 className="mt-5 text-lg font-bold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">{copy}</p></article>)}</div>
         </div></section>
 
         <section id="services" className="bg-white py-20 sm:py-24"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -133,7 +133,12 @@ export function DataPulseSite() {
 
         <section id="intelligence" className="blueprint-overlay bg-navy-950 py-20 text-white sm:py-24"><div className="relative z-10 mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
           <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">Trust is a competitive advantage</p><h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Audience intelligence without the surveillance playbook.</h2><p className="mt-5 leading-relaxed text-slate-300">Useful marketing insight does not require invasive tracking. DataPulse Social emphasizes consent-first practices, first-party information, and honest measurement from the channels and systems your business controls.</p></div>
-          <div className="grid gap-4 sm:grid-cols-2">{[[LockKeyhole, 'Privacy-conscious', 'Respectful insight built around consent and appropriate data use.'], [ShieldCheck, 'First-party focused', 'Use information your business collects directly and responsibly.'], [LineChart, 'Measurable', 'Track reach, engagement, leads, and conversions with clear definitions.'], [Users, 'Human-centered', 'Understand audience needs without scraping or buying personal data.']].map(([Icon, title, copy]) => <div key={title as string} className="rounded-2xl border border-white/10 bg-white/[0.06] p-5"><Icon className="h-6 w-6 text-cyan-200" /><h3 className="mt-4 font-bold">{title as string}</h3><p className="mt-2 text-sm leading-relaxed text-slate-400">{copy as string}</p></div>)}</div>
+          <div className="grid gap-4 sm:grid-cols-2">{[
+            { icon: LockKeyhole, title: 'Privacy-conscious', copy: 'Respectful insight built around consent and appropriate data use.' },
+            { icon: ShieldCheck, title: 'First-party focused', copy: 'Use information your business collects directly and responsibly.' },
+            { icon: LineChart, title: 'Measurable', copy: 'Track reach, engagement, leads, and conversions with clear definitions.' },
+            { icon: Users, title: 'Human-centered', copy: 'Understand audience needs without scraping or buying personal data.' },
+          ].map(({ icon: ValueIcon, title, copy }) => <div key={title} className="rounded-2xl border border-white/10 bg-white/[0.06] p-5"><ValueIcon className="h-6 w-6 text-cyan-200" /><h3 className="mt-4 font-bold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-400">{copy}</p></div>)}</div>
         </div></section>
 
         <section id="about" className="bg-softgray py-20 sm:py-24"><div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8"><p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-700">About DataPulse Social</p><h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Precision-driven social strategy for modern brands.</h2><p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">We believe strong marketing starts with better questions, useful evidence, and a clear plan. Our role is to help business owners see what their marketing is telling them, decide what deserves attention, and measure progress with integrity.</p><div className="mt-8 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600"><ShieldCheck className="h-4 w-4 text-emerald-600" /> Strategy and insight, not outsourced account management</div></div></section>
